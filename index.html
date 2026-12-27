@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cotizaciones | Jardinería y Servicios de Poda</title>
+    <title>Cotizaciones | Jardinería Mendoza</title>
     <meta
       name="description"
-      content="Solicita una cotización de jardinería, poda de árboles, pasto, arbustos, diseño, fumigación y trámites. Te contactamos por correo o WhatsApp."
+      content="Solicita una cotización de Jardinería Mendoza: poda, jardinería, limpieza y trámites. Te contactamos por correo o WhatsApp."
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,19 +20,19 @@
   <body>
     <a class="skip" href="#cotizar">Ir al formulario</a>
 
-    <header class="topbar">
+    <header class="topbar" id="topbar">
       <div class="wrap topbar-inner">
         <a class="brand" href="#inicio">
           <img src="assets/favicon.svg" alt="" width="40" height="40" />
           <span>
-            <strong>Jardinería y Poda</strong>
+            <strong>Jardinería Mendoza</strong>
             <small>Cotizaciones en línea</small>
           </span>
         </a>
         <nav>
-          <a href="#servicios">Servicios</a>
-          <a href="#precios">Precios</a>
-          <a href="#cotizar">Cotizar</a>
+          <a href="#cotizar" data-nav="cotizar">Calculadora</a>
+          <a href="#servicios" data-nav="servicios">Servicios</a>
+          <a href="#precios" data-nav="precios">Precios</a>
         </nav>
         <a class="btn btn-whatsapp" id="header-whatsapp" href="https://wa.me/525623769047" target="_blank" rel="noopener">
           WhatsApp
@@ -40,25 +40,35 @@
       </div>
     </header>
 
+    <div class="calc-dock" id="calc-dock" hidden>
+      <div class="wrap calc-dock-inner">
+        <div>
+          <small>Estimado de referencia</small>
+          <strong id="dock-total">$0</strong>
+        </div>
+        <a class="btn btn-primary" href="#cotizar">Ver calculadora</a>
+      </div>
+    </div>
+
     <main>
       <section class="hero" id="inicio">
         <div class="wrap hero-grid">
-          <div>
-            <p class="eyebrow">Jardinería y servicios de poda</p>
-            <h1>Pide tu cotización con tus datos y el servicio que necesitas.</h1>
+          <div class="reveal">
+            <p class="eyebrow">Jardinería Mendoza</p>
+            <h1>Calcula tu servicio y pide la cotización en un solo lugar.</h1>
             <p class="lead">
-              Completa el formulario, revisa un estimado con la lista de precios y envíanos la solicitud por correo,
+              Elige poda, jardinería o trámites, revisa el estimado al momento y envíanos tus datos por correo,
               por WhatsApp o por ambos.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#cotizar">Llenar cotización</a>
+              <a class="btn btn-primary" href="#cotizar">Abrir calculadora</a>
               <a class="btn btn-ghost" href="tel:+525623769047">Llamar ahora</a>
             </div>
           </div>
-          <aside class="hero-card">
+          <aside class="hero-card reveal">
             <p>Contacto directo</p>
             <strong>+52 56 2376 9047</strong>
-            <a href="mailto:lopezalonsojesusalberto@gmail.com">lopezalonsojesusalberto@gmail.com</a>
+            <a data-email href="mailto:jardineriaintegralmendoza@gmail.com">jardineriaintegralmendoza@gmail.com</a>
             <ul>
               <li>Poda de árboles, pasto y arbustos</li>
               <li>Diseño, abono y fumigación</li>
@@ -68,9 +78,110 @@
         </div>
       </section>
 
+      <section class="section quote-section" id="cotizar">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Calculadora</p>
+            <h2>Arma tu cotización</h2>
+            <p>La calculadora queda a la vista mientras llenas tus datos y eliges servicios.</p>
+          </div>
+
+          <div class="quote-layout">
+            <aside class="estimate" id="calculadora" aria-live="polite">
+              <p class="eyebrow">Calculadora</p>
+              <h3>Estimado de referencia</h3>
+              <p class="estimate-total" id="estimado-total">$0</p>
+              <p class="estimate-note" id="estimado-nota">Selecciona al menos un servicio para ver el cálculo.</p>
+              <ul id="estimado-lista"></ul>
+              <a class="btn btn-whatsapp full" id="aside-whatsapp" href="https://wa.me/525623769047" target="_blank" rel="noopener">
+                Escribir por WhatsApp
+              </a>
+            </aside>
+
+            <form class="quote-form" id="form-cotizacion" novalidate>
+              <div class="section-head">
+                <p class="eyebrow">Formulario</p>
+                <h2>Datos para tu cotización</h2>
+                <p>Los campos marcados son necesarios para poder contactarte.</p>
+              </div>
+
+              <fieldset>
+                <legend>Tus datos</legend>
+                <div class="fields">
+                  <label>
+                    Nombre completo *
+                    <input name="nombre" type="text" autocomplete="name" required />
+                  </label>
+                  <label>
+                    Teléfono / WhatsApp *
+                    <input name="telefono" type="tel" autocomplete="tel" required placeholder="55 0000 0000" />
+                  </label>
+                  <label>
+                    Correo electrónico *
+                    <input name="correo" type="email" autocomplete="email" required />
+                  </label>
+                  <label>
+                    Municipio o alcaldía
+                    <input name="municipio" type="text" autocomplete="address-level2" />
+                  </label>
+                  <label class="full">
+                    Dirección o colonia *
+                    <input name="direccion" type="text" autocomplete="street-address" required />
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Servicios que necesitas *</legend>
+                <div class="service-picks" id="selector-servicios"></div>
+                <div id="detalle-servicios"></div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Detalles del trabajo</legend>
+                <div class="fields">
+                  <label>
+                    Fecha preferida
+                    <input name="fecha" type="date" />
+                  </label>
+                  <label>
+                    ¿Cómo prefieres que te contactemos?
+                    <select name="preferencia">
+                      <option value="WhatsApp">WhatsApp</option>
+                      <option value="Correo">Correo</option>
+                      <option value="Llamada">Llamada</option>
+                    </select>
+                  </label>
+                  <label class="full">
+                    Comentarios, acceso al predio o medidas aproximadas
+                    <textarea name="comentarios" rows="4" placeholder="Ejemplo: hay 2 árboles al fondo, el camión entra por el callejón."></textarea>
+                  </label>
+                </div>
+              </fieldset>
+
+              <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+
+              <p class="form-error" id="form-error" hidden></p>
+              <p class="form-ok" id="form-ok" hidden></p>
+
+              <div class="submit-row">
+                <button class="btn btn-primary" type="submit" data-canal="ambos">Enviar por correo y WhatsApp</button>
+                <button class="btn btn-mail" type="submit" data-canal="correo">Solo correo</button>
+                <button class="btn btn-whatsapp" type="submit" data-canal="whatsapp">Solo WhatsApp</button>
+              </div>
+              <p class="fineprint">
+                El estimado es una referencia. El precio final puede cambiar según volumen, peso y dificultad del trabajo.
+                Al enviar, se abre WhatsApp y/o tu correo con el mensaje ya escrito para
+                +52 56 2376 9047 y jardineriaintegralmendoza@gmail.com.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+
       <section class="section" id="servicios">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="eyebrow">Catálogo</p>
             <h2>Servicios de jardinería y poda</h2>
             <p>
@@ -83,7 +194,7 @@
 
       <section class="section section-alt" id="precios">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="eyebrow">Lista vigente</p>
             <h2>Precios de referencia</h2>
             <p id="aviso-precios"></p>
@@ -91,110 +202,36 @@
           <div class="price-grid" id="tabla-precios"></div>
         </div>
       </section>
-
-      <section class="section" id="cotizar">
-        <div class="wrap quote-layout">
-          <form class="quote-form" id="form-cotizacion" novalidate>
-            <div class="section-head">
-              <p class="eyebrow">Formulario</p>
-              <h2>Datos para tu cotización</h2>
-              <p>Los campos marcados son necesarios para poder contactarte.</p>
-            </div>
-
-            <fieldset>
-              <legend>Tus datos</legend>
-              <div class="fields">
-                <label>
-                  Nombre completo *
-                  <input name="nombre" type="text" autocomplete="name" required />
-                </label>
-                <label>
-                  Teléfono / WhatsApp *
-                  <input name="telefono" type="tel" autocomplete="tel" required placeholder="55 0000 0000" />
-                </label>
-                <label>
-                  Correo electrónico *
-                  <input name="correo" type="email" autocomplete="email" required />
-                </label>
-                <label>
-                  Municipio o alcaldía
-                  <input name="municipio" type="text" autocomplete="address-level2" />
-                </label>
-                <label class="full">
-                  Dirección o colonia *
-                  <input name="direccion" type="text" autocomplete="street-address" required />
-                </label>
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend>Servicios que necesitas *</legend>
-              <div class="service-picks" id="selector-servicios"></div>
-              <div id="detalle-servicios"></div>
-            </fieldset>
-
-            <fieldset>
-              <legend>Detalles del trabajo</legend>
-              <div class="fields">
-                <label>
-                  Fecha preferida
-                  <input name="fecha" type="date" />
-                </label>
-                <label>
-                  ¿Cómo prefieres que te contactemos?
-                  <select name="preferencia">
-                    <option value="WhatsApp">WhatsApp</option>
-                    <option value="Correo">Correo</option>
-                    <option value="Llamada">Llamada</option>
-                  </select>
-                </label>
-                <label class="full">
-                  Comentarios, acceso al predio o medidas aproximadas
-                  <textarea name="comentarios" rows="4" placeholder="Ejemplo: hay 2 árboles al fondo, el camión entra por el callejón."></textarea>
-                </label>
-              </div>
-            </fieldset>
-
-            <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" />
-
-            <p class="form-error" id="form-error" hidden></p>
-            <p class="form-ok" id="form-ok" hidden></p>
-
-            <div class="submit-row">
-              <button class="btn btn-primary" type="submit" data-canal="ambos">Enviar por correo y WhatsApp</button>
-              <button class="btn btn-mail" type="submit" data-canal="correo">Solo correo</button>
-              <button class="btn btn-whatsapp" type="submit" data-canal="whatsapp">Solo WhatsApp</button>
-            </div>
-            <p class="fineprint">
-              El estimado es una referencia. El precio final puede cambiar según volumen, peso y dificultad del trabajo.
-              Al enviar, se abre WhatsApp y/o tu correo con el mensaje ya escrito para
-              +52 56 2376 9047 y lopezalonsojesusalberto@gmail.com.
-            </p>
-          </form>
-
-          <aside class="estimate" aria-live="polite">
-            <h3>Estimado de referencia</h3>
-            <p class="estimate-total" id="estimado-total">$0</p>
-            <p class="estimate-note" id="estimado-nota">Selecciona al menos un servicio para ver el cálculo.</p>
-            <ul id="estimado-lista"></ul>
-            <a class="btn btn-whatsapp full" id="aside-whatsapp" href="https://wa.me/525623769047" target="_blank" rel="noopener">
-              Escribir por WhatsApp
-            </a>
-          </aside>
-        </div>
-      </section>
     </main>
 
     <footer class="footer">
-      <div class="wrap footer-inner">
-        <div>
-          <strong>Jardinería y Servicios de Poda</strong>
-          <p>Cotizaciones para poda, jardinería, limpieza y trámites.</p>
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <img src="assets/favicon.svg" alt="" width="48" height="48" />
+          <strong>Jardinería Mendoza</strong>
+          <p>Poda, jardinería, limpieza de terrenos y trámites. Cotiza en línea y te respondemos por WhatsApp o correo.</p>
         </div>
         <div>
+          <h3>Explorar</h3>
+          <a href="#cotizar">Calculadora</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#precios">Precios</a>
+          <a href="#inicio">Inicio</a>
+        </div>
+        <div>
+          <h3>Contacto</h3>
           <a href="tel:+525623769047">+52 56 2376 9047</a>
-          <a href="mailto:lopezalonsojesusalberto@gmail.com">lopezalonsojesusalberto@gmail.com</a>
+          <a data-email href="mailto:jardineriaintegralmendoza@gmail.com">jardineriaintegralmendoza@gmail.com</a>
+          <a id="footer-whatsapp" href="https://wa.me/525623769047" target="_blank" rel="noopener">Escribir por WhatsApp</a>
         </div>
+        <div class="footer-cta">
+          <h3>Pide tu estimado</h3>
+          <p>Completa el formulario y recibe la cotización con tus datos y el servicio elegido.</p>
+          <a class="btn btn-primary" href="#cotizar">Ir a la calculadora</a>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <p>© <span id="anio"></span> Jardinería Mendoza. Precios sujetos a volumen, peso y dificultad del trabajo.</p>
       </div>
     </footer>
 

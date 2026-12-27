@@ -1,6 +1,8 @@
 const estado = {
   datos: null,
   canal: "ambos",
+  totalVisible: 0,
+  animacionTotal: 0,
 };
 
 const formato = new Intl.NumberFormat("es-MX", {
@@ -10,6 +12,8 @@ const formato = new Intl.NumberFormat("es-MX", {
 });
 
 const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function dinero(valor) {
   return formato.format(valor || 0);
@@ -30,19 +34,25 @@ async function cargarDatos() {
 function pintarContacto() {
   const { negocio } = estado.datos;
   const enlace = telefonoWhatsApp(estado.datos);
-  ["header-whatsapp", "aside-whatsapp", "float-whatsapp"].forEach((id) => {
+  ["header-whatsapp", "aside-whatsapp", "float-whatsapp", "footer-whatsapp"].forEach((id) => {
     const nodo = document.getElementById(id);
     if (nodo) nodo.href = enlace;
   });
+  $$("[data-email]").forEach((nodo) => {
+    nodo.href = `mailto:${negocio.correo}`;
+    nodo.textContent = negocio.correo;
+  });
   document.title = `Cotizaciones | ${negocio.nombre}`;
+  const anio = $("#anio");
+  if (anio) anio.textContent = String(new Date().getFullYear());
 }
 
 function pintarCatalogo() {
   const catalogo = $("#catalogo");
   catalogo.innerHTML = estado.datos.categorias
     .map(
-      (servicio) => `
-        <article class="card">
+      (servicio, indice) => `
+        <article class="card reveal" style="transition-delay: ${indice * 60}ms">
           <img class="photo-slot" src="${servicio.imagen}" alt="Foto de ${servicio.nombre}" />
           <div class="card-body">
             <h3>${servicio.nombre}</h3>
@@ -70,8 +80,8 @@ function pintarPrecios() {
   $("#aviso-precios").textContent = estado.datos.avisoGeneral;
   $("#tabla-precios").innerHTML = estado.datos.categorias
     .map(
-      (servicio) => `
-        <article class="price-card">
+      (servicio, indice) => `
+        <article class="price-card reveal" style="transition-delay: ${indice * 50}ms">
           <h3>${servicio.nombre}</h3>
           <table>
             ${servicio.preciosLista
@@ -241,6 +251,37 @@ function calcularServicio(servicio, lineas) {
   });
 }
 
+function animarTotal(destino, hayDesde) {
+  const totalNodo = $("#estimado-total");
+  const dockNodo = $("#dock-total");
+  const prefijo = hayDesde ? "Desde " : "";
+  cancelAnimationFrame(estado.animacionTotal);
+
+  if (movimientoReducido) {
+    estado.totalVisible = destino;
+    totalNodo.textContent = `${prefijo}${dinero(destino)}`;
+    dockNodo.textContent = `${prefijo}${dinero(destino)}`;
+    return;
+  }
+
+  const inicio = estado.totalVisible;
+  const diferencia = destino - inicio;
+  const duracion = 420;
+  const comienzo = performance.now();
+
+  const paso = (ahora) => {
+    const avance = Math.min(1, (ahora - comienzo) / duracion);
+    const suave = 1 - (1 - avance) ** 3;
+    const actual = Math.round(inicio + diferencia * suave);
+    estado.totalVisible = actual;
+    totalNodo.textContent = `${prefijo}${dinero(actual)}`;
+    dockNodo.textContent = `${prefijo}${dinero(actual)}`;
+    if (avance < 1) estado.animacionTotal = requestAnimationFrame(paso);
+  };
+
+  estado.animacionTotal = requestAnimationFrame(paso);
+}
+
 function calcular() {
   const lineas = [];
   estado.datos.categorias
@@ -249,13 +290,19 @@ function calcular() {
 
   const total = lineas.reduce((suma, linea) => suma + linea.monto, 0);
   const hayDesde = lineas.some((linea) => linea.desde);
-  $("#estimado-total").textContent = `${hayDesde ? "Desde " : ""}${dinero(total)}`;
+  animarTotal(total, hayDesde);
   $("#estimado-nota").textContent = lineas.length
     ? estado.datos.avisoGeneral
     : "Selecciona al menos un servicio para ver el cálculo.";
   $("#estimado-lista").innerHTML = lineas
     .map((linea) => `<li>${linea.concepto}: ${linea.desde ? "desde " : ""}${dinero(linea.monto)}</li>`)
     .join("");
+
+  const calculadora = $("#calculadora");
+  calculadora.classList.remove("is-updated");
+  void calculadora.offsetWidth;
+  if (lineas.length) calculadora.classList.add("is-updated");
+
   return { lineas, total, hayDesde };
 }
 
@@ -302,7 +349,7 @@ function armarMensaje(paquete) {
   const { datos, estimado, servicios } = paquete;
   const lineas = estimado.lineas.map((linea) => `• ${linea.concepto}: ${linea.desde ? "desde " : ""}${dinero(linea.monto)}`);
   return [
-    "Nueva solicitud de cotización",
+    `Nueva solicitud de cotización · ${estado.datos.negocio.nombre}`,
     "",
     `Nombre: ${datos.nombre}`,
     `Teléfono: ${datos.telefono}`,
@@ -343,7 +390,7 @@ function mostrarOk(texto) {
 
 function enlaceCorreo(paquete, mensaje) {
   const correo = estado.datos.negocio.correo;
-  const asunto = `Cotización de jardinería: ${paquete.datos.nombre}`;
+  const asunto = `Cotización ${estado.datos.negocio.nombre}: ${paquete.datos.nombre}`;
   return {
     gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(correo)}&su=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensaje)}`,
     mailto: `mailto:${correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensaje)}`,
@@ -397,6 +444,71 @@ async function enviar(evento) {
   }
 }
 
+function activarRevelado() {
+  const observer = new IntersectionObserver(
+    (entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add("is-visible");
+          observer.unobserve(entrada.target);
+        }
+      });
+    },
+    { threshold: 0.16 }
+  );
+
+  $$(".reveal").forEach((nodo) => observer.observe(nodo));
+}
+
+function activarNavegacion() {
+  const secciones = ["cotizar", "servicios", "precios"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  const observer = new IntersectionObserver(
+    (entradas) => {
+      entradas.forEach((entrada) => {
+        if (!entrada.isIntersecting) return;
+        $$("[data-nav]").forEach((enlace) => {
+          enlace.classList.toggle("is-active", enlace.dataset.nav === entrada.target.id);
+        });
+      });
+    },
+    { rootMargin: "-35% 0px -50% 0px", threshold: 0.1 }
+  );
+
+  secciones.forEach((seccion) => observer.observe(seccion));
+}
+
+function activarScroll() {
+  const topbar = $("#topbar");
+  const dock = $("#calc-dock");
+  const hero = $("#inicio");
+
+  const actualizar = () => {
+    document.documentElement.style.setProperty("--header-h", `${topbar.offsetHeight}px`);
+    topbar.classList.toggle("is-scrolled", window.scrollY > 12);
+    const esMovil = window.matchMedia("(max-width: 860px)").matches;
+    const pasoHero = hero.getBoundingClientRect().bottom < 90;
+    dock.hidden = !(esMovil && pasoHero);
+  };
+
+  actualizar();
+  window.addEventListener("scroll", actualizar, { passive: true });
+  window.addEventListener("resize", actualizar);
+}
+
+function activarBotones() {
+  $$(".btn").forEach((boton) => {
+    boton.addEventListener("pointerdown", () => {
+      boton.classList.add("is-pressed");
+    });
+    boton.addEventListener("pointerup", () => {
+      boton.classList.remove("is-pressed");
+    });
+  });
+}
+
 async function iniciar() {
   try {
     await cargarDatos();
@@ -406,6 +518,10 @@ async function iniciar() {
     pintarSelector();
     actualizarDetalles();
     calcular();
+    activarRevelado();
+    activarNavegacion();
+    activarScroll();
+    activarBotones();
     $("#form-cotizacion").addEventListener("submit", enviar);
   } catch (error) {
     mostrarError(error.message);

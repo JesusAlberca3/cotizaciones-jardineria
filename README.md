@@ -1,9 +1,9 @@
-# Cotizaciones de jardinería y poda
+# Cotizaciones de Jardinería Mendoza
 
 Página pública para que un cliente llene sus datos, elija servicios y envíe la solicitud por correo, WhatsApp o ambos.
 
 - WhatsApp: +52 56 2376 9047
-- Correo: lopezalonsojesusalberto@gmail.com
+- Correo: jardineriaintegralmendoza@gmail.com
 
 Los precios salen de `data/precios.json`, armado con la lista de `datos/Precios para cotización.xlsx`.
 
@@ -32,7 +32,7 @@ Cada cambio que subas a `main` se publica solo.
 No hay servidor de pago ni mensualidad.
 
 - **WhatsApp:** abre `wa.me/525623769047` con el mensaje ya armado. El cliente solo confirma el envío.
-- **Correo:** abre Gmail o la app de correo del cliente con destinatario `lopezalonsojesusalberto@gmail.com` y el mensaje listo. El cliente confirma el envío.
+- **Correo:** abre Gmail o la app de correo del cliente con destinatario `jardineriaintegralmendoza@gmail.com` y el mensaje listo. El cliente confirma el envío.
 
 Así la página puede vivir en GitHub Pages, que es hosting estático y gratuito.
 
