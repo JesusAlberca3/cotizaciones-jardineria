@@ -78,14 +78,12 @@ a {
 .hero-actions,
 .submit-row,
 .brand,
-nav,
-.calc-dock-inner {
+nav {
   display: flex;
   gap: 16px;
 }
 
-.topbar-inner,
-.calc-dock-inner {
+.topbar-inner {
   align-items: center;
   justify-content: space-between;
   min-height: 76px;
@@ -105,8 +103,7 @@ h1,
 h2,
 h3,
 .estimate-total,
-.footer-brand strong,
-.calc-dock strong {
+.footer-brand strong {
   font-family: Fraunces, Georgia, serif;
 }
 
@@ -115,8 +112,7 @@ h3,
 .fineprint,
 .estimate-note,
 .hero-card p,
-.footer p,
-.calc-dock small {
+.footer p {
   color: var(--muted);
 }
 
@@ -188,7 +184,7 @@ nav a.is-active::after {
 }
 
 .hero {
-  padding: 56px 0 20px;
+  padding: 56px 0 28px;
 }
 
 .hero-grid,
@@ -199,12 +195,9 @@ nav a.is-active::after {
   align-items: start;
 }
 
-.hero-grid {
-  grid-template-columns: 1.4fr 0.8fr;
-}
-
+.hero-grid,
 .quote-layout {
-  grid-template-columns: 0.82fr 1.28fr;
+  grid-template-columns: 1.4fr 0.8fr;
 }
 
 .eyebrow {
@@ -258,10 +251,6 @@ h2 {
 
 .section {
   padding: 48px 0;
-}
-
-.quote-section {
-  padding-top: 20px;
 }
 
 .section-alt {
@@ -423,9 +412,6 @@ textarea:focus {
 .estimate {
   position: sticky;
   top: 96px;
-  border: 2px solid rgba(27, 67, 50, 0.16);
-  background:
-    linear-gradient(180deg, #f4fbf5 0%, #fffdf8 42%);
 }
 
 .estimate.is-updated {
@@ -445,26 +431,6 @@ textarea:focus {
 
 .estimate li {
   animation: rise 0.3s ease;
-}
-
-.calc-dock {
-  display: none;
-  position: sticky;
-  top: var(--header-h, 76px);
-  z-index: 11;
-  background: rgba(27, 67, 50, 0.96);
-  color: white;
-  box-shadow: var(--shadow);
-}
-
-.calc-dock small,
-.calc-dock strong {
-  display: block;
-  color: white;
-}
-
-.calc-dock strong {
-  font-size: 1.4rem;
 }
 
 .form-error,
@@ -500,15 +466,18 @@ textarea:focus {
 }
 
 .footer-grid {
-  grid-template-columns: 1.4fr 0.8fr 1fr 1.1fr;
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr 1.1fr;
+  gap: 32px;
+  align-items: start;
 }
 
-.footer h3 {
+.footer-col h3 {
   margin: 0 0 12px;
   font-size: 1.05rem;
 }
 
-.footer a {
+.footer-col a:not(.btn) {
   display: block;
   text-decoration: none;
   font-weight: 700;
@@ -516,7 +485,7 @@ textarea:focus {
   overflow-wrap: anywhere;
 }
 
-.footer a:hover {
+.footer-col a:not(.btn):hover {
   color: #b7e4c7;
 }
 
@@ -530,8 +499,8 @@ textarea:focus {
   margin-bottom: 8px;
 }
 
-.footer-cta .btn {
-  margin-top: 8px;
+.footer-btn {
+  margin-top: 12px;
 }
 
 .footer-bottom {
@@ -632,11 +601,18 @@ textarea:focus {
   .price-grid,
   .fields,
   .service-picks,
-  .footer-grid,
   .topbar-inner,
   nav {
     grid-template-columns: 1fr;
     display: grid;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
   }
 
   .topbar-inner {
@@ -651,13 +627,10 @@ textarea:focus {
   .estimate {
     position: static;
   }
+}
 
-  .calc-dock {
-    display: block;
-    top: var(--header-h, 176px);
-  }
-
-  .calc-dock[hidden] {
-    display: none;
+@media (max-width: 560px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
   }
 }

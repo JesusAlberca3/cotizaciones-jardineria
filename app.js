@@ -253,14 +253,12 @@ function calcularServicio(servicio, lineas) {
 
 function animarTotal(destino, hayDesde) {
   const totalNodo = $("#estimado-total");
-  const dockNodo = $("#dock-total");
   const prefijo = hayDesde ? "Desde " : "";
   cancelAnimationFrame(estado.animacionTotal);
 
   if (movimientoReducido) {
     estado.totalVisible = destino;
     totalNodo.textContent = `${prefijo}${dinero(destino)}`;
-    dockNodo.textContent = `${prefijo}${dinero(destino)}`;
     return;
   }
 
@@ -275,7 +273,6 @@ function animarTotal(destino, hayDesde) {
     const actual = Math.round(inicio + diferencia * suave);
     estado.totalVisible = actual;
     totalNodo.textContent = `${prefijo}${dinero(actual)}`;
-    dockNodo.textContent = `${prefijo}${dinero(actual)}`;
     if (avance < 1) estado.animacionTotal = requestAnimationFrame(paso);
   };
 
@@ -482,20 +479,13 @@ function activarNavegacion() {
 
 function activarScroll() {
   const topbar = $("#topbar");
-  const dock = $("#calc-dock");
-  const hero = $("#inicio");
 
   const actualizar = () => {
-    document.documentElement.style.setProperty("--header-h", `${topbar.offsetHeight}px`);
     topbar.classList.toggle("is-scrolled", window.scrollY > 12);
-    const esMovil = window.matchMedia("(max-width: 860px)").matches;
-    const pasoHero = hero.getBoundingClientRect().bottom < 90;
-    dock.hidden = !(esMovil && pasoHero);
   };
 
   actualizar();
   window.addEventListener("scroll", actualizar, { passive: true });
-  window.addEventListener("resize", actualizar);
 }
 
 function activarBotones() {
