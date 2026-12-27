@@ -1,0 +1,306 @@
+{
+  "negocio": {
+    "nombre": "Jardinería y Servicios de Poda",
+    "giro": "Jardinería y servicios de poda",
+    "telefonoVisible": "+52 56 2376 9047",
+    "whatsapp": "525623769047",
+    "correo": "lopezalonsojesusalberto@gmail.com"
+  },
+  "avisoGeneral": "Precio sujeto a cambios de acuerdo con el volumen, peso y dificultad de la poda.",
+  "categorias": [
+    {
+      "id": "poda-arbol",
+      "nombre": "Poda de árbol",
+      "imagen": "assets/servicios/poda-arbol.svg",
+      "resumen": "Poda según la altura del árbol, con retiro de residuos y viajes extra si se necesitan.",
+      "campos": [
+        {
+          "id": "altura",
+          "tipo": "select",
+          "etiqueta": "Altura del árbol",
+          "opciones": [
+            { "id": "menor-4", "etiqueta": "Menor a 4 m", "precio": 600 },
+            { "id": "4-6", "etiqueta": "Entre 4 m y 6 m", "precio": 1000 },
+            { "id": "6-10", "etiqueta": "Entre 6 m y 10 m", "precio": 1500 },
+            { "id": "mas-10", "etiqueta": "Más de 10 m", "precio": 1500 }
+          ]
+        },
+        {
+          "id": "cantidad",
+          "tipo": "number",
+          "etiqueta": "Cantidad de árboles",
+          "min": 1,
+          "valor": 1,
+          "unidad": "árbol"
+        },
+        {
+          "id": "transporte",
+          "tipo": "checkbox",
+          "etiqueta": "Incluir transporte de residuos",
+          "precio": 1500
+        },
+        {
+          "id": "viajes-extra",
+          "tipo": "number",
+          "etiqueta": "Viajes extra de residuos",
+          "min": 0,
+          "valor": 0,
+          "unidad": "viaje",
+          "precioUnitario": 300
+        }
+      ],
+      "preciosLista": [
+        { "concepto": "Poda de árbol menor a 4 m", "precio": "$600" },
+        { "concepto": "Poda de árbol entre 4 m y 6 m", "precio": "$1,000" },
+        { "concepto": "Poda de árbol entre 6 m y 10 m", "precio": "$1,500" },
+        { "concepto": "Poda de árbol más de 10 m", "precio": "$1,500" },
+        { "concepto": "Transporte de residuos", "precio": "$1,500" },
+        { "concepto": "Cada viaje extra", "precio": "$300" }
+      ]
+    },
+    {
+      "id": "poda-pasto",
+      "nombre": "Poda de pasto",
+      "imagen": "assets/servicios/poda-pasto.svg",
+      "resumen": "Corte por metro cuadrado, perfilado y retiro de residuos.",
+      "campos": [
+        {
+          "id": "metros",
+          "tipo": "number",
+          "etiqueta": "Metros cuadrados de pasto",
+          "min": 1,
+          "valor": 10,
+          "unidad": "m²",
+          "precioUnitario": 12
+        },
+        {
+          "id": "perfilado",
+          "tipo": "number",
+          "etiqueta": "Metros lineales de perfilado",
+          "min": 0,
+          "valor": 0,
+          "unidad": "m",
+          "precioUnitario": 10
+        },
+        {
+          "id": "residuos-menor",
+          "tipo": "checkbox",
+          "etiqueta": "Transporte de residuos menor a 1 m³",
+          "precio": 200
+        },
+        {
+          "id": "residuos-extra",
+          "tipo": "number",
+          "etiqueta": "Metros cúbicos extra de residuos",
+          "min": 0,
+          "valor": 0,
+          "unidad": "m³",
+          "precioUnitario": 100
+        }
+      ],
+      "preciosLista": [
+        { "concepto": "Poda de pasto por 1 m²", "precio": "$12" },
+        { "concepto": "Perfilado por 1 m", "precio": "$10" },
+        { "concepto": "Transporte de residuos menor a 1 m³", "precio": "$200" },
+        { "concepto": "Cada m³ extra de residuos", "precio": "$100" }
+      ]
+    },
+    {
+      "id": "poda-arbustos",
+      "nombre": "Poda de arbustos",
+      "imagen": "assets/servicios/poda-arbustos.svg",
+      "resumen": "Poda por pieza según la altura del arbusto.",
+      "campos": [
+        {
+          "id": "hasta-1",
+          "tipo": "number",
+          "etiqueta": "Arbustos de hasta 1 m de altura",
+          "min": 0,
+          "valor": 0,
+          "unidad": "pieza",
+          "precioUnitario": 20
+        },
+        {
+          "id": "hasta-2",
+          "tipo": "number",
+          "etiqueta": "Arbustos de hasta 2 m de altura",
+          "min": 0,
+          "valor": 0,
+          "unidad": "pieza",
+          "precioUnitario": 100
+        },
+        {
+          "id": "mas-2",
+          "tipo": "number",
+          "etiqueta": "Arbustos de más de 2 m de altura",
+          "min": 0,
+          "valor": 0,
+          "unidad": "pieza",
+          "precioUnitario": 300
+        }
+      ],
+      "preciosLista": [
+        { "concepto": "Hasta 1 m de altura, por pieza", "precio": "$20" },
+        { "concepto": "Hasta 2 m de altura, por pieza", "precio": "$100" },
+        { "concepto": "Más de 2 m de altura, por pieza", "precio": "$300" }
+      ]
+    },
+    {
+      "id": "ornamentales",
+      "nombre": "Poda de ornamentales y topiarias",
+      "imagen": "assets/servicios/ornamentales.svg",
+      "resumen": "Podas a partir de $500 con retiro de residuos.",
+      "desde": true,
+      "campos": [
+        {
+          "id": "base",
+          "tipo": "info",
+          "etiqueta": "El trabajo se cotiza a partir de $500, con retiro de residuos."
+        }
+      ],
+      "precioBase": 500,
+      "preciosLista": [
+        { "concepto": "Podas con retiro de residuos", "precio": "Desde $500" }
+      ]
+    },
+    {
+      "id": "diseno",
+      "nombre": "Diseño de jardines",
+      "imagen": "assets/servicios/diseno.svg",
+      "resumen": "Trabajos a partir de $2,000. La cita de consulta y presupuesto tiene costo.",
+      "desde": true,
+      "campos": [
+        {
+          "id": "trabajo",
+          "tipo": "checkbox",
+          "etiqueta": "Quiero diseño o trabajo de jardín",
+          "precio": 2000,
+          "desde": true
+        },
+        {
+          "id": "cita",
+          "tipo": "checkbox",
+          "etiqueta": "Agendar cita para consulta y presupuesto",
+          "precio": 300
+        }
+      ],
+      "preciosLista": [
+        { "concepto": "Trabajos de diseño", "precio": "Desde $2,000" },
+        { "concepto": "Cita para consulta y presupuesto", "precio": "$300" }
+      ]
+    },
+    {
+      "id": "abono",
+      "nombre": "Abono y fertilización",
+      "imagen": "assets/servicios/abono.svg",
+      "resumen": "Precio de referencia para 4 m².",
+      "campos": [
+        {
+          "id": "metros",
+          "tipo": "number",
+          "etiqueta": "Metros cuadrados a fertilizar",
+          "min": 4,
+          "valor": 4,
+          "unidad": "m²",
+          "bloque": 4,
+          "precioBloque": 300
+        }
+      ],
+      "preciosLista": [
+        { "concepto": "Abono y fertilización por 4 m²", "precio": "$300" }
+      ]
+    },
+    {
+      "id": "fumigacion",
+      "nombre": "Fumigación y saneamiento",
+      "imagen": "assets/servicios/fumigacion.svg",
+      "resumen": "Precio de referencia para 4 m².",
+      "campos": [
+        {
+          "id": "metros",
+          "tipo": "number",
+          "etiqueta": "Metros cuadrados a fumigar",
+          "min": 4,
+          "valor": 4,
+          "unidad": "m²",
+          "bloque": 4,
+          "precioBloque": 600
+        }
+      ],
+      "preciosLista": [
+        { "concepto": "Fumigación y saneamiento por 4 m²", "precio": "$600" }
+      ]
+    },
+    {
+      "id": "limpieza",
+      "nombre": "Limpieza de terrenos",
+      "imagen": "assets/servicios/limpieza.svg",
+      "resumen": "Limpieza por metro cuadrado y retiro de residuos.",
+      "campos": [
+        {
+          "id": "metros",
+          "tipo": "number",
+          "etiqueta": "Metros cuadrados a limpiar",
+          "min": 1,
+          "valor": 10,
+          "unidad": "m²",
+          "precioUnitario": 55
+        },
+        {
+          "id": "residuos",
+          "tipo": "number",
+          "etiqueta": "Metros cúbicos de residuos a retirar",
+          "min": 0,
+          "valor": 0,
+          "unidad": "m³",
+          "precioUnitario": 100
+        }
+      ],
+      "preciosLista": [
+        { "concepto": "Limpieza de terrenos por 1 m²", "precio": "$55" },
+        { "concepto": "Retiro de residuos por 1 m³", "precio": "$100" }
+      ]
+    },
+    {
+      "id": "tramites",
+      "nombre": "Trámites de poda, derribo y trasplante",
+      "imagen": "assets/servicios/tramites.svg",
+      "resumen": "Gestión para un árbol o para áreas verdes completas.",
+      "campos": [
+        {
+          "id": "tipo",
+          "tipo": "select",
+          "etiqueta": "Tipo de trámite",
+          "opciones": [
+            { "id": "uno", "etiqueta": "Para un solo árbol", "precio": 1500 },
+            { "id": "grupal", "etiqueta": "Trámite grupal y áreas verdes completas", "precio": 7500 }
+          ]
+        }
+      ],
+      "preciosLista": [
+        { "concepto": "Para un solo árbol", "precio": "$1,500" },
+        { "concepto": "Trámite grupal y áreas verdes (públicas o privadas)", "precio": "$7,500" }
+      ]
+    },
+    {
+      "id": "laboratorio",
+      "nombre": "Análisis de laboratorio",
+      "imagen": "assets/servicios/laboratorio.svg",
+      "resumen": "Pruebas gravimétricas y químicas (N, P, K) por muestra.",
+      "campos": [
+        {
+          "id": "muestras",
+          "tipo": "number",
+          "etiqueta": "Número de muestras",
+          "min": 1,
+          "valor": 1,
+          "unidad": "muestra",
+          "precioUnitario": 1200
+        }
+      ],
+      "preciosLista": [
+        { "concepto": "Pruebas gravimétricas y químicas (N, P, K) por muestra", "precio": "$1,200" }
+      ]
+    }
+  ]
+}

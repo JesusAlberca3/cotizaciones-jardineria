@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Espacio para foto de limpieza de terrenos">
+  <rect width="800" height="520" fill="#f1eadc"/>
+  <rect y="300" width="800" height="220" fill="#c2a878"/>
+  <path d="M0 320c120-30 180 20 300-10s200 30 320-8 140 20 180 0v218H0Z" fill="#b08968"/>
+  <rect x="180" y="250" width="140" height="90" rx="8" fill="#6b4f32"/>
+  <rect x="500" y="230" width="90" height="110" rx="8" fill="#7f5539"/>
+  <circle cx="360" cy="280" r="28" fill="#9c6644"/>
+  <text x="400" y="500" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1b4332">Espacio para foto · Limpieza de terrenos</text>
+</svg>

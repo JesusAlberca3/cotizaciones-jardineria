@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Espacio para foto de abono y fertilización">
+  <rect width="800" height="520" fill="#f4efe3"/>
+  <ellipse cx="400" cy="450" rx="250" ry="24" fill="#cbb892"/>
+  <path d="M250 360c0-90 70-150 150-150s150 60 150 150" fill="#8d6a45"/>
+  <ellipse cx="400" cy="360" rx="150" ry="36" fill="#6b4f32"/>
+  <circle cx="340" cy="250" r="10" fill="#d8f3dc"/>
+  <circle cx="400" cy="230" r="12" fill="#95d5b2"/>
+  <circle cx="455" cy="255" r="9" fill="#52b788"/>
+  <path d="M400 210c0-50 30-80 70-90-10 40-30 70-70 90Z" fill="#2d6a4f"/>
+  <text x="400" y="500" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1b4332">Espacio para foto · Abono y fertilización</text>
+</svg>

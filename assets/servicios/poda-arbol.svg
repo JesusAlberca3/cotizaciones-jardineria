@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Espacio para foto de poda de árbol">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe8d5"/>
+      <stop offset="1" stop-color="#eef6ea"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky)"/>
+  <ellipse cx="400" cy="470" rx="280" ry="28" fill="#b7c9a8"/>
+  <rect x="372" y="250" width="56" height="190" rx="10" fill="#6b4f32"/>
+  <circle cx="400" cy="210" r="120" fill="#2d6a4f"/>
+  <circle cx="330" cy="230" r="78" fill="#40916c"/>
+  <circle cx="470" cy="228" r="82" fill="#1b4332"/>
+  <circle cx="400" cy="150" r="70" fill="#52b788"/>
+  <rect x="250" y="430" width="300" height="18" rx="9" fill="#d8c3a5"/>
+  <text x="400" y="500" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1b4332">Espacio para foto · Poda de árbol</text>
+</svg>

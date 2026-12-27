@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cotizaciones | Jardinería y Servicios de Poda</title>
+    <meta
+      name="description"
+      content="Solicita una cotización de jardinería, poda de árboles, pasto, arbustos, diseño, fumigación y trámites. Te contactamos por correo o WhatsApp."
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#cotizar">Ir al formulario</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="#inicio">
+          <img src="assets/favicon.svg" alt="" width="40" height="40" />
+          <span>
+            <strong>Jardinería y Poda</strong>
+            <small>Cotizaciones en línea</small>
+          </span>
+        </a>
+        <nav>
+          <a href="#servicios">Servicios</a>
+          <a href="#precios">Precios</a>
+          <a href="#cotizar">Cotizar</a>
+        </nav>
+        <a class="btn btn-whatsapp" id="header-whatsapp" href="https://wa.me/525623769047" target="_blank" rel="noopener">
+          WhatsApp
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="eyebrow">Jardinería y servicios de poda</p>
+            <h1>Pide tu cotización con tus datos y el servicio que necesitas.</h1>
+            <p class="lead">
+              Completa el formulario, revisa un estimado con la lista de precios y envíanos la solicitud por correo,
+              por WhatsApp o por ambos.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#cotizar">Llenar cotización</a>
+              <a class="btn btn-ghost" href="tel:+525623769047">Llamar ahora</a>
+            </div>
+          </div>
+          <aside class="hero-card">
+            <p>Contacto directo</p>
+            <strong>+52 56 2376 9047</strong>
+            <a href="mailto:lopezalonsojesusalberto@gmail.com">lopezalonsojesusalberto@gmail.com</a>
+            <ul>
+              <li>Poda de árboles, pasto y arbustos</li>
+              <li>Diseño, abono y fumigación</li>
+              <li>Limpieza, trámites y laboratorio</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="servicios">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Catálogo</p>
+            <h2>Servicios de jardinería y poda</h2>
+            <p>
+              Elige el trabajo que necesitas. Cada tarjeta tiene un espacio para la foto del servicio.
+            </p>
+          </div>
+          <div class="cards" id="catalogo"></div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="precios">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Lista vigente</p>
+            <h2>Precios de referencia</h2>
+            <p id="aviso-precios"></p>
+          </div>
+          <div class="price-grid" id="tabla-precios"></div>
+        </div>
+      </section>
+
+      <section class="section" id="cotizar">
+        <div class="wrap quote-layout">
+          <form class="quote-form" id="form-cotizacion" novalidate>
+            <div class="section-head">
+              <p class="eyebrow">Formulario</p>
+              <h2>Datos para tu cotización</h2>
+              <p>Los campos marcados son necesarios para poder contactarte.</p>
+            </div>
+
+            <fieldset>
+              <legend>Tus datos</legend>
+              <div class="fields">
+                <label>
+                  Nombre completo *
+                  <input name="nombre" type="text" autocomplete="name" required />
+                </label>
+                <label>
+                  Teléfono / WhatsApp *
+                  <input name="telefono" type="tel" autocomplete="tel" required placeholder="55 0000 0000" />
+                </label>
+                <label>
+                  Correo electrónico *
+                  <input name="correo" type="email" autocomplete="email" required />
+                </label>
+                <label>
+                  Municipio o alcaldía
+                  <input name="municipio" type="text" autocomplete="address-level2" />
+                </label>
+                <label class="full">
+                  Dirección o colonia *
+                  <input name="direccion" type="text" autocomplete="street-address" required />
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Servicios que necesitas *</legend>
+              <div class="service-picks" id="selector-servicios"></div>
+              <div id="detalle-servicios"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Detalles del trabajo</legend>
+              <div class="fields">
+                <label>
+                  Fecha preferida
+                  <input name="fecha" type="date" />
+                </label>
+                <label>
+                  ¿Cómo prefieres que te contactemos?
+                  <select name="preferencia">
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Correo">Correo</option>
+                    <option value="Llamada">Llamada</option>
+                  </select>
+                </label>
+                <label class="full">
+                  Comentarios, acceso al predio o medidas aproximadas
+                  <textarea name="comentarios" rows="4" placeholder="Ejemplo: hay 2 árboles al fondo, el camión entra por el callejón."></textarea>
+                </label>
+              </div>
+            </fieldset>
+
+            <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+
+            <p class="form-error" id="form-error" hidden></p>
+            <p class="form-ok" id="form-ok" hidden></p>
+
+            <div class="submit-row">
+              <button class="btn btn-primary" type="submit" data-canal="ambos">Enviar por correo y WhatsApp</button>
+              <button class="btn btn-mail" type="submit" data-canal="correo">Solo correo</button>
+              <button class="btn btn-whatsapp" type="submit" data-canal="whatsapp">Solo WhatsApp</button>
+            </div>
+            <p class="fineprint">
+              El estimado es una referencia. El precio final puede cambiar según volumen, peso y dificultad del trabajo.
+              Al enviar, se abre WhatsApp y/o tu correo con el mensaje ya escrito para
+              +52 56 2376 9047 y lopezalonsojesusalberto@gmail.com.
+            </p>
+          </form>
+
+          <aside class="estimate" aria-live="polite">
+            <h3>Estimado de referencia</h3>
+            <p class="estimate-total" id="estimado-total">$0</p>
+            <p class="estimate-note" id="estimado-nota">Selecciona al menos un servicio para ver el cálculo.</p>
+            <ul id="estimado-lista"></ul>
+            <a class="btn btn-whatsapp full" id="aside-whatsapp" href="https://wa.me/525623769047" target="_blank" rel="noopener">
+              Escribir por WhatsApp
+            </a>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div>
+          <strong>Jardinería y Servicios de Poda</strong>
+          <p>Cotizaciones para poda, jardinería, limpieza y trámites.</p>
+        </div>
+        <div>
+          <a href="tel:+525623769047">+52 56 2376 9047</a>
+          <a href="mailto:lopezalonsojesusalberto@gmail.com">lopezalonsojesusalberto@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+
+    <a class="float-wa" id="float-whatsapp" href="https://wa.me/525623769047" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">
+      WA
+    </a>
+
+    <script src="app.js"></script>
+  </body>
+</html>

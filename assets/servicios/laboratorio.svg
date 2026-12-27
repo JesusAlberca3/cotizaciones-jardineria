@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Espacio para foto de análisis de laboratorio">
+  <rect width="800" height="520" fill="#eaf1f4"/>
+  <ellipse cx="400" cy="455" rx="240" ry="22" fill="#c5d0d6"/>
+  <path d="M340 120h120v40l70 200c10 30-10 60-42 60H312c-32 0-52-30-42-60l70-200Z" fill="#d8eef5" stroke="#4c6a75" stroke-width="8"/>
+  <path d="M312 300h176l28 80c6 18-6 36-26 36H310c-20 0-32-18-26-36Z" fill="#52b788"/>
+  <rect x="360" y="90" width="80" height="36" rx="8" fill="#4c6a75"/>
+  <text x="400" y="500" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1b4332">Espacio para foto · Laboratorio</text>
+</svg>

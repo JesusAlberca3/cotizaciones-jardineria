@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Espacio para foto de ornamentales y topiarias">
+  <rect width="800" height="520" fill="#f3efe4"/>
+  <ellipse cx="400" cy="450" rx="260" ry="24" fill="#d7cbb6"/>
+  <rect x="385" y="300" width="30" height="130" fill="#7a5a3a"/>
+  <polygon points="400,90 470,250 330,250" fill="#2d6a4f"/>
+  <polygon points="400,150 490,310 310,310" fill="#40916c"/>
+  <circle cx="250" cy="300" r="70" fill="#52b788"/>
+  <circle cx="560" cy="305" r="64" fill="#1b4332"/>
+  <rect x="238" y="360" width="24" height="70" fill="#7a5a3a"/>
+  <rect x="548" y="360" width="24" height="70" fill="#7a5a3a"/>
+  <text x="400" y="500" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1b4332">Espacio para foto · Ornamentales</text>
+</svg>

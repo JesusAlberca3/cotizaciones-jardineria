@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Jardinería">
+  <rect width="64" height="64" rx="16" fill="#1b4332"/>
+  <path d="M32 50c0-14 8-22 18-26-2 12-8 20-18 26Z" fill="#95d5b2"/>
+  <path d="M32 50c0-16-9-24-20-27 3 13 10 21 20 27Z" fill="#52b788"/>
+  <path d="M31 50V22" stroke="#d8f3dc" stroke-width="3" stroke-linecap="round"/>
+</svg>

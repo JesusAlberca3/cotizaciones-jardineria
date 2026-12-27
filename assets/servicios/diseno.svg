@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Espacio para foto de diseño de jardines">
+  <rect width="800" height="520" fill="#eaf3e4"/>
+  <rect x="80" y="80" width="640" height="340" rx="24" fill="#f7f1e4" stroke="#cbb892" stroke-width="8"/>
+  <path d="M140 340c80-120 140-40 200-90s130 20 200-70 90 40 140-10" fill="none" stroke="#74a85a" stroke-width="18"/>
+  <circle cx="220" cy="200" r="36" fill="#2d6a4f"/>
+  <circle cx="400" cy="180" r="48" fill="#40916c"/>
+  <circle cx="560" cy="210" r="32" fill="#1b4332"/>
+  <rect x="180" y="300" width="90" height="50" rx="8" fill="#c45c26"/>
+  <rect x="500" y="290" width="120" height="60" rx="8" fill="#95d5b2"/>
+  <text x="400" y="500" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1b4332">Espacio para foto · Diseño de jardines</text>
+</svg>

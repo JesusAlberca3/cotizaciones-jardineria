@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Espacio para foto de poda de arbustos">
+  <rect width="800" height="520" fill="#edf6e8"/>
+  <ellipse cx="400" cy="455" rx="300" ry="26" fill="#c5d5b4"/>
+  <ellipse cx="220" cy="330" rx="110" ry="90" fill="#2d6a4f"/>
+  <ellipse cx="400" cy="300" rx="130" ry="110" fill="#40916c"/>
+  <ellipse cx="590" cy="335" rx="105" ry="88" fill="#1b4332"/>
+  <rect x="208" y="390" width="24" height="50" fill="#6b4f32"/>
+  <rect x="388" y="385" width="24" height="55" fill="#6b4f32"/>
+  <rect x="578" y="395" width="24" height="45" fill="#6b4f32"/>
+  <text x="400" y="500" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1b4332">Espacio para foto · Poda de arbustos</text>
+</svg>

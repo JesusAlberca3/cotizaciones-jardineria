@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Espacio para foto de fumigación y saneamiento">
+  <rect width="800" height="520" fill="#e8f2ea"/>
+  <ellipse cx="400" cy="455" rx="260" ry="24" fill="#c5d5b4"/>
+  <circle cx="300" cy="250" r="90" fill="#40916c"/>
+  <circle cx="500" cy="240" r="100" fill="#2d6a4f"/>
+  <rect x="286" y="320" width="28" height="110" fill="#6b4f32"/>
+  <rect x="486" y="320" width="28" height="110" fill="#6b4f32"/>
+  <circle cx="560" cy="150" r="8" fill="#95d5b2"/>
+  <circle cx="600" cy="180" r="6" fill="#74c69d"/>
+  <circle cx="530" cy="190" r="5" fill="#b7e4c7"/>
+  <circle cx="620" cy="140" r="7" fill="#d8f3dc"/>
+  <text x="400" y="500" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1b4332">Espacio para foto · Fumigación</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Espacio para foto de poda de pasto">
+  <rect width="800" height="520" fill="#e7f3df"/>
+  <rect y="280" width="800" height="240" fill="#74a85a"/>
+  <path d="M0 300c80-40 140 20 220-10s150 30 230-8 170 28 350-12v250H0Z" fill="#5c9446"/>
+  <path d="M40 360c20-70 18-90 8-120M90 370c10-80 30-100 18-140M150 365c-8-70 16-110 8-150M220 372c18-76 8-108 22-148M300 368c-12-72 20-104 10-146M380 370c16-78 4-112 20-150M460 366c-10-70 22-108 12-148M540 372c14-74 6-110 18-150M620 368c-16-72 18-104 8-146M700 370c12-76 2-108 16-148" stroke="#d8f3dc" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <text x="400" y="500" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1b4332">Espacio para foto · Poda de pasto</text>
+</svg>

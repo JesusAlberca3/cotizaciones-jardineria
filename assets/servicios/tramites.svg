@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Espacio para foto de trámites de poda y derribo">
+  <rect width="800" height="520" fill="#eef3ea"/>
+  <rect x="230" y="70" width="340" height="360" rx="16" fill="#fffdf8" stroke="#cbb892" stroke-width="8"/>
+  <rect x="270" y="120" width="260" height="18" rx="9" fill="#2d6a4f"/>
+  <rect x="270" y="170" width="220" height="14" rx="7" fill="#b7c9a8"/>
+  <rect x="270" y="210" width="240" height="14" rx="7" fill="#b7c9a8"/>
+  <rect x="270" y="250" width="180" height="14" rx="7" fill="#b7c9a8"/>
+  <circle cx="470" cy="340" r="42" fill="#c45c26"/>
+  <path d="M452 340l12 12 26-28" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <text x="400" y="500" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1b4332">Espacio para foto · Trámites</text>
+</svg>

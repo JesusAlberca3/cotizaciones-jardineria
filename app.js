@@ -1,0 +1,415 @@
+const estado = {
+  datos: null,
+  canal: "ambos",
+};
+
+const formato = new Intl.NumberFormat("es-MX", {
+  style: "currency",
+  currency: "MXN",
+  maximumFractionDigits: 0,
+});
+
+const $ = (selector) => document.querySelector(selector);
+
+function dinero(valor) {
+  return formato.format(valor || 0);
+}
+
+function telefonoWhatsApp(datos) {
+  return `https://wa.me/${datos.negocio.whatsapp}`;
+}
+
+async function cargarDatos() {
+  const respuesta = await fetch("data/precios.json");
+  if (!respuesta.ok) {
+    throw new Error("No se pudo cargar la lista de precios.");
+  }
+  estado.datos = await respuesta.json();
+}
+
+function pintarContacto() {
+  const { negocio } = estado.datos;
+  const enlace = telefonoWhatsApp(estado.datos);
+  ["header-whatsapp", "aside-whatsapp", "float-whatsapp"].forEach((id) => {
+    const nodo = document.getElementById(id);
+    if (nodo) nodo.href = enlace;
+  });
+  document.title = `Cotizaciones | ${negocio.nombre}`;
+}
+
+function pintarCatalogo() {
+  const catalogo = $("#catalogo");
+  catalogo.innerHTML = estado.datos.categorias
+    .map(
+      (servicio) => `
+        <article class="card">
+          <img class="photo-slot" src="${servicio.imagen}" alt="Foto de ${servicio.nombre}" />
+          <div class="card-body">
+            <h3>${servicio.nombre}</h3>
+            <p>${servicio.resumen}</p>
+            <a href="#cotizar" data-servicio="${servicio.id}">Cotizar este servicio</a>
+          </div>
+        </article>
+      `
+    )
+    .join("");
+
+  catalogo.querySelectorAll("[data-servicio]").forEach((enlace) => {
+    enlace.addEventListener("click", () => {
+      const check = document.querySelector(`input[name="servicio"][value="${enlace.dataset.servicio}"]`);
+      if (check) {
+        check.checked = true;
+        actualizarDetalles();
+        calcular();
+      }
+    });
+  });
+}
+
+function pintarPrecios() {
+  $("#aviso-precios").textContent = estado.datos.avisoGeneral;
+  $("#tabla-precios").innerHTML = estado.datos.categorias
+    .map(
+      (servicio) => `
+        <article class="price-card">
+          <h3>${servicio.nombre}</h3>
+          <table>
+            ${servicio.preciosLista
+              .map((fila) => `<tr><td>${fila.concepto}</td><td>${fila.precio}</td></tr>`)
+              .join("")}
+          </table>
+        </article>
+      `
+    )
+    .join("");
+}
+
+function pintarSelector() {
+  $("#selector-servicios").innerHTML = estado.datos.categorias
+    .map(
+      (servicio) => `
+        <label class="pick">
+          <input type="checkbox" name="servicio" value="${servicio.id}" />
+          <span>${servicio.nombre}</span>
+        </label>
+      `
+    )
+    .join("");
+
+  $("#selector-servicios").addEventListener("change", () => {
+    actualizarDetalles();
+    calcular();
+  });
+}
+
+function campoHtml(servicio, campo) {
+  const nombre = `${servicio.id}.${campo.id}`;
+  if (campo.tipo === "info") {
+    return `<p>${campo.etiqueta}</p>`;
+  }
+  if (campo.tipo === "select") {
+    return `
+      <label>
+        ${campo.etiqueta}
+        <select name="${nombre}">
+          ${campo.opciones
+            .map((opcion) => `<option value="${opcion.id}">${opcion.etiqueta} · ${dinero(opcion.precio)}</option>`)
+            .join("")}
+        </select>
+      </label>
+    `;
+  }
+  if (campo.tipo === "checkbox") {
+    return `
+      <label class="pick">
+        <input type="checkbox" name="${nombre}" />
+        <span>${campo.etiqueta}${campo.precio ? ` · ${campo.desde ? "desde " : ""}${dinero(campo.precio)}` : ""}</span>
+      </label>
+    `;
+  }
+  return `
+    <label>
+      ${campo.etiqueta}
+      <input type="number" name="${nombre}" min="${campo.min ?? 0}" value="${campo.valor ?? 0}" />
+    </label>
+  `;
+}
+
+function serviciosElegidos() {
+  return [...document.querySelectorAll('input[name="servicio"]:checked')].map((input) => input.value);
+}
+
+function leerValoresDetalle() {
+  const valores = {};
+  document.querySelectorAll("#detalle-servicios [name]").forEach((campo) => {
+    valores[campo.name] = campo.type === "checkbox" ? campo.checked : campo.value;
+  });
+  return valores;
+}
+
+function restaurarValoresDetalle(valores) {
+  Object.entries(valores).forEach(([nombre, valor]) => {
+    const campo = [...document.querySelectorAll("#detalle-servicios [name]")].find((item) => item.name === nombre);
+    if (!campo) return;
+    if (campo.type === "checkbox") campo.checked = Boolean(valor);
+    else campo.value = valor;
+  });
+}
+
+function actualizarDetalles() {
+  const valores = leerValoresDetalle();
+  const elegidos = serviciosElegidos();
+  const contenedor = $("#detalle-servicios");
+  contenedor.innerHTML = estado.datos.categorias
+    .filter((servicio) => elegidos.includes(servicio.id))
+    .map(
+      (servicio) => `
+        <div class="detalle" data-detalle="${servicio.id}">
+          <h3>${servicio.nombre}</h3>
+          <div class="fields">
+            ${servicio.campos.map((campo) => campoHtml(servicio, campo)).join("")}
+          </div>
+        </div>
+      `
+    )
+    .join("");
+
+  restaurarValoresDetalle(valores);
+
+  contenedor.querySelectorAll("input, select").forEach((campo) => {
+    campo.addEventListener("input", calcular);
+    campo.addEventListener("change", calcular);
+  });
+}
+
+function valorCampo(servicioId, campoId) {
+  const campo = document.querySelector(`[name="${servicioId}.${campoId}"]`);
+  if (!campo) return null;
+  if (campo.type === "checkbox") return campo.checked;
+  if (campo.type === "number") return Number(campo.value || 0);
+  return campo.value;
+}
+
+function agregar(lineas, concepto, monto, desde = false) {
+  if (!monto) return;
+  lineas.push({ concepto, monto, desde });
+}
+
+function calcularServicio(servicio, lineas) {
+  if (servicio.id === "poda-arbol") {
+    const altura = servicio.campos[0].opciones.find((opcion) => opcion.id === valorCampo(servicio.id, "altura"));
+    const cantidad = Math.max(1, valorCampo(servicio.id, "cantidad") || 1);
+    if (altura) agregar(lineas, `${altura.etiqueta} × ${cantidad}`, altura.precio * cantidad);
+    if (valorCampo(servicio.id, "transporte")) agregar(lineas, "Transporte de residuos", 1500);
+    const viajes = valorCampo(servicio.id, "viajes-extra") || 0;
+    if (viajes) agregar(lineas, `Viajes extra × ${viajes}`, viajes * 300);
+    return;
+  }
+
+  if (servicio.id === "ornamentales") {
+    agregar(lineas, "Poda de ornamentales y topiarias", servicio.precioBase, true);
+    return;
+  }
+
+  if (servicio.id === "diseno") {
+    if (valorCampo(servicio.id, "trabajo")) agregar(lineas, "Diseño de jardines", 2000, true);
+    if (valorCampo(servicio.id, "cita")) agregar(lineas, "Cita para consulta y presupuesto", 300);
+    if (!valorCampo(servicio.id, "trabajo") && !valorCampo(servicio.id, "cita")) {
+      agregar(lineas, "Diseño de jardines", 2000, true);
+    }
+    return;
+  }
+
+  servicio.campos.forEach((campo) => {
+    if (campo.tipo === "select") {
+      const opcion = campo.opciones.find((item) => item.id === valorCampo(servicio.id, campo.id));
+      if (opcion) agregar(lineas, `${servicio.nombre}: ${opcion.etiqueta}`, opcion.precio);
+    }
+    if (campo.tipo === "checkbox" && valorCampo(servicio.id, campo.id) && campo.precio) {
+      agregar(lineas, campo.etiqueta, campo.precio, Boolean(campo.desde));
+    }
+    if (campo.tipo === "number") {
+      const cantidad = valorCampo(servicio.id, campo.id) || 0;
+      if (campo.precioUnitario && cantidad) {
+        agregar(lineas, `${campo.etiqueta}: ${cantidad} ${campo.unidad || ""}`.trim(), cantidad * campo.precioUnitario);
+      }
+      if (campo.precioBloque && cantidad) {
+        const bloques = Math.ceil(cantidad / campo.bloque);
+        agregar(lineas, `${campo.etiqueta}: ${cantidad} m²`, bloques * campo.precioBloque);
+      }
+    }
+  });
+}
+
+function calcular() {
+  const lineas = [];
+  estado.datos.categorias
+    .filter((servicio) => serviciosElegidos().includes(servicio.id))
+    .forEach((servicio) => calcularServicio(servicio, lineas));
+
+  const total = lineas.reduce((suma, linea) => suma + linea.monto, 0);
+  const hayDesde = lineas.some((linea) => linea.desde);
+  $("#estimado-total").textContent = `${hayDesde ? "Desde " : ""}${dinero(total)}`;
+  $("#estimado-nota").textContent = lineas.length
+    ? estado.datos.avisoGeneral
+    : "Selecciona al menos un servicio para ver el cálculo.";
+  $("#estimado-lista").innerHTML = lineas
+    .map((linea) => `<li>${linea.concepto}: ${linea.desde ? "desde " : ""}${dinero(linea.monto)}</li>`)
+    .join("");
+  return { lineas, total, hayDesde };
+}
+
+function leerFormulario() {
+  const form = $("#form-cotizacion");
+  const datos = Object.fromEntries(new FormData(form).entries());
+  const estimado = calcular();
+  const servicios = estado.datos.categorias
+    .filter((servicio) => serviciosElegidos().includes(servicio.id))
+    .map((servicio) => {
+      const detalles = servicio.campos
+        .map((campo) => {
+          if (campo.tipo === "info") return campo.etiqueta;
+          const valor = valorCampo(servicio.id, campo.id);
+          if (campo.tipo === "checkbox") return valor ? campo.etiqueta : null;
+          if (campo.tipo === "select") {
+            const opcion = campo.opciones.find((item) => item.id === valor);
+            return opcion ? `${campo.etiqueta}: ${opcion.etiqueta}` : null;
+          }
+          if (campo.tipo === "number") return `${campo.etiqueta}: ${valor} ${campo.unidad || ""}`.trim();
+          return null;
+        })
+        .filter(Boolean);
+      return `${servicio.nombre}${detalles.length ? ` (${detalles.join("; ")})` : ""}`;
+    });
+
+  return { datos, estimado, servicios };
+}
+
+function validar(datos) {
+  if (!datos.nombre || !datos.telefono || !datos.correo || !datos.direccion) {
+    return "Completa nombre, teléfono, correo y dirección.";
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo)) {
+    return "Escribe un correo válido.";
+  }
+  if (!serviciosElegidos().length) {
+    return "Selecciona al menos un servicio.";
+  }
+  return "";
+}
+
+function armarMensaje(paquete) {
+  const { datos, estimado, servicios } = paquete;
+  const lineas = estimado.lineas.map((linea) => `• ${linea.concepto}: ${linea.desde ? "desde " : ""}${dinero(linea.monto)}`);
+  return [
+    "Nueva solicitud de cotización",
+    "",
+    `Nombre: ${datos.nombre}`,
+    `Teléfono: ${datos.telefono}`,
+    `Correo: ${datos.correo}`,
+    `Dirección: ${datos.direccion}`,
+    `Municipio: ${datos.municipio || "No indicado"}`,
+    `Fecha preferida: ${datos.fecha || "No indicada"}`,
+    `Contacto preferido: ${datos.preferencia}`,
+    "",
+    "Servicios:",
+    ...servicios.map((servicio) => `• ${servicio}`),
+    "",
+    "Estimado:",
+    ...lineas,
+    `Total de referencia: ${estimado.hayDesde ? "desde " : ""}${dinero(estimado.total)}`,
+    "",
+    `Comentarios: ${datos.comentarios || "Sin comentarios"}`,
+    "",
+    estado.datos.avisoGeneral,
+  ].join("\n");
+}
+
+function mostrarError(texto) {
+  const error = $("#form-error");
+  const ok = $("#form-ok");
+  ok.hidden = true;
+  error.hidden = !texto;
+  error.textContent = texto;
+}
+
+function mostrarOk(texto) {
+  const error = $("#form-error");
+  const ok = $("#form-ok");
+  error.hidden = true;
+  ok.hidden = !texto;
+  ok.innerHTML = texto;
+}
+
+function enlaceCorreo(paquete, mensaje) {
+  const correo = estado.datos.negocio.correo;
+  const asunto = `Cotización de jardinería: ${paquete.datos.nombre}`;
+  return {
+    gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(correo)}&su=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensaje)}`,
+    mailto: `mailto:${correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensaje)}`,
+  };
+}
+
+function abrirCorreo(paquete, mensaje) {
+  const enlaces = enlaceCorreo(paquete, mensaje);
+  const ventana = window.open(enlaces.gmail, "_blank", "noopener");
+  if (!ventana) {
+    window.location.href = enlaces.mailto;
+  }
+  return enlaces;
+}
+
+function abrirWhatsApp(mensaje) {
+  const url = `${telefonoWhatsApp(estado.datos)}?text=${encodeURIComponent(mensaje)}`;
+  window.open(url, "_blank", "noopener");
+  return url;
+}
+
+async function enviar(evento) {
+  evento.preventDefault();
+  const boton = evento.submitter;
+  estado.canal = boton?.dataset.canal || "ambos";
+  const paquete = leerFormulario();
+  const problema = validar(paquete.datos);
+  if (problema) {
+    mostrarError(problema);
+    return;
+  }
+  if (paquete.datos._honey) {
+    return;
+  }
+
+  const mensaje = armarMensaje(paquete);
+  mostrarError("");
+
+  const enlacesCorreo = estado.canal === "whatsapp" ? null : abrirCorreo(paquete, mensaje);
+  const enlaceWa = estado.canal === "correo" ? null : abrirWhatsApp(mensaje);
+  const extras = [];
+  if (enlacesCorreo) extras.push(`<a href="${enlacesCorreo.gmail}" target="_blank" rel="noopener">Abrir correo</a>`);
+  if (enlaceWa) extras.push(`<a href="${enlaceWa}" target="_blank" rel="noopener">Abrir WhatsApp</a>`);
+
+  if (estado.canal === "correo") {
+    mostrarOk(`Se abrió el correo con la cotización lista para ${estado.datos.negocio.correo}. Confirma el envío. ${extras.join(" · ")}`);
+  } else if (estado.canal === "whatsapp") {
+    mostrarOk(`Se abrió WhatsApp con tus datos. Confirma el envío en la app. ${extras.join(" · ")}`);
+  } else {
+    mostrarOk(`Se abrieron el correo y WhatsApp con la cotización. Confirma ambos envíos. ${extras.join(" · ")}`);
+  }
+}
+
+async function iniciar() {
+  try {
+    await cargarDatos();
+    pintarContacto();
+    pintarCatalogo();
+    pintarPrecios();
+    pintarSelector();
+    actualizarDetalles();
+    calcular();
+    $("#form-cotizacion").addEventListener("submit", enviar);
+  } catch (error) {
+    mostrarError(error.message);
+  }
+}
+
+iniciar();
