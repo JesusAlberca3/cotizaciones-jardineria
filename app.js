@@ -3,6 +3,8 @@ const estado = {
   canal: "ambos",
   totalVisible: 0,
   animacionTotal: 0,
+  lightboxFotos: [],
+  lightboxIndice: 0,
 };
 
 const formato = new Intl.NumberFormat("es-MX", {
@@ -24,7 +26,7 @@ function telefonoWhatsApp(datos) {
 }
 
 async function cargarDatos() {
-  const respuesta = await fetch("data/precios.json?v=20261227d");
+  const respuesta = await fetch("data/precios.json?v=20261227e");
   if (!respuesta.ok) {
     throw new Error("No se pudo cargar la lista de precios.");
   }
@@ -51,19 +53,25 @@ function fotosDe(servicio) {
   return servicio.galeria?.length ? servicio.galeria : [servicio.imagen];
 }
 
+function fotoCompleta(ruta) {
+  if (!ruta || ruta.endsWith(".svg")) return ruta;
+  const nombre = ruta.split("/").pop();
+  return `assets/servicios/full/${nombre}`;
+}
+
 function tarjetaHtml(servicio, indice) {
   const fotos = fotosDe(servicio);
   const destino = servicio.cotizar || servicio.id;
   return `
         <article class="card reveal" style="transition-delay: ${indice * 60}ms">
           <div class="card-media">
-            <img class="photo-slot" src="${fotos[0]}" alt="Foto de ${servicio.nombre}" />
+            <img class="photo-slot" src="${fotos[0]}" alt="Foto de ${servicio.nombre}" data-full="${fotoCompleta(fotos[0])}" role="button" tabindex="0" />
             ${
               fotos.length > 1
                 ? `<div class="card-thumbs">${fotos
                     .map(
                       (foto, fotoIndice) => `
-                        <button type="button" class="thumb${fotoIndice === 0 ? " is-active" : ""}" data-foto="${foto}" aria-label="Ver foto ${fotoIndice + 1} de ${servicio.nombre}">
+                        <button type="button" class="thumb${fotoIndice === 0 ? " is-active" : ""}" data-foto="${foto}" data-full="${fotoCompleta(foto)}" aria-label="Ver foto ${fotoIndice + 1} de ${servicio.nombre}">
                           <img src="${foto}" alt="" />
                         </button>
                       `
@@ -106,8 +114,70 @@ function pintarCatalogo() {
       const media = boton.closest(".card-media");
       const principal = media.querySelector(".photo-slot");
       principal.src = boton.dataset.foto;
+      principal.dataset.full = boton.dataset.full;
       media.querySelectorAll(".thumb").forEach((item) => item.classList.toggle("is-active", item === boton));
     });
+  });
+
+  catalogo.querySelectorAll(".photo-slot").forEach((foto) => {
+    foto.addEventListener("click", () => abrirLightbox(foto.closest(".card")));
+    foto.addEventListener("keydown", (evento) => {
+      if (evento.key === "Enter" || evento.key === " ") {
+        evento.preventDefault();
+        abrirLightbox(foto.closest(".card"));
+      }
+    });
+  });
+}
+
+function fotosCompletasDeTarjeta(tarjeta) {
+  const thumbs = [...tarjeta.querySelectorAll(".thumb")];
+  if (thumbs.length) return thumbs.map((thumb) => thumb.dataset.full);
+  return [tarjeta.querySelector(".photo-slot").dataset.full];
+}
+
+function abrirLightbox(tarjeta) {
+  const lightbox = $("#lightbox");
+  const fotos = fotosCompletasDeTarjeta(tarjeta);
+  const actual = tarjeta.querySelector(".photo-slot").dataset.full;
+  estado.lightboxFotos = fotos;
+  estado.lightboxIndice = Math.max(0, fotos.indexOf(actual));
+  mostrarFotoLightbox();
+  lightbox.hidden = false;
+  document.body.classList.add("lightbox-open");
+}
+
+function mostrarFotoLightbox() {
+  const img = $("#lightbox-img");
+  img.src = estado.lightboxFotos[estado.lightboxIndice];
+  const varias = estado.lightboxFotos.length > 1;
+  $("#lightbox-prev").hidden = !varias;
+  $("#lightbox-next").hidden = !varias;
+}
+
+function cerrarLightbox() {
+  $("#lightbox").hidden = true;
+  document.body.classList.remove("lightbox-open");
+}
+
+function moverLightbox(paso) {
+  const total = estado.lightboxFotos.length;
+  estado.lightboxIndice = (estado.lightboxIndice + paso + total) % total;
+  mostrarFotoLightbox();
+}
+
+function activarLightbox() {
+  $("#lightbox-close").addEventListener("click", cerrarLightbox);
+  $("#lightbox-prev").addEventListener("click", () => moverLightbox(-1));
+  $("#lightbox-next").addEventListener("click", () => moverLightbox(1));
+  $("#lightbox").addEventListener("click", (evento) => {
+    if (evento.target.id === "lightbox") cerrarLightbox();
+  });
+  document.addEventListener("keydown", (evento) => {
+    if ($("#lightbox").hidden) return;
+    if (evento.key === "Escape") cerrarLightbox();
+    if (evento.key === "ArrowLeft") moverLightbox(-1);
+    if (evento.key === "ArrowRight") moverLightbox(1);
   });
 }
 
@@ -547,6 +617,7 @@ async function iniciar() {
     activarNavegacion();
     activarScroll();
     activarBotones();
+    activarLightbox();
     $("#form-cotizacion").addEventListener("submit", enviar);
   } catch (error) {
     mostrarError(error.message);

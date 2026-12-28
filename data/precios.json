@@ -37,7 +37,7 @@
             {
               "id": "mas-10",
               "etiqueta": "Más de 10 m",
-              "precio": 1500
+              "precio": 2000
             }
           ]
         },
@@ -80,7 +80,7 @@
         },
         {
           "concepto": "Poda de árbol más de 10 m",
-          "precio": "$1,500"
+          "precio": "$2,000"
         },
         {
           "concepto": "Transporte de residuos",
@@ -352,7 +352,7 @@
     {
       "id": "tramites",
       "nombre": "Trámites de poda, derribo y trasplante",
-      "imagen": "assets/servicios/tramites.svg",
+      "imagen": "assets/servicios/tramites.jpg",
       "resumen": "Gestión para un árbol o para áreas verdes completas.",
       "campos": [
         {

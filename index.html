@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261227d" />
+    <link rel="stylesheet" href="styles.css?v=20261227e" />
   </head>
   <body>
     <a class="skip" href="#cotizar">Ir al formulario</a>
@@ -216,6 +216,13 @@
       WA
     </a>
 
-    <script src="app.js?v=20261227d"></script>
+    <div class="lightbox" id="lightbox" hidden>
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar foto">Cerrar</button>
+      <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Foto anterior">‹</button>
+      <img id="lightbox-img" alt="Foto completa del servicio" />
+      <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Foto siguiente">›</button>
+    </div>
+
+    <script src="app.js?v=20261227e"></script>
   </body>
 </html>

@@ -40,7 +40,7 @@ Así la página puede vivir en GitHub Pages, que es hosting estático y gratuito
 
 Las tarjetas usan fotos en `assets/servicios/`. Si un servicio tiene varias fotos, agrégalas en `galeria` dentro de `data/precios.json`.
 
-Poda de pasto, abono, fumigación y trámites siguen con ilustración porque no hay foto relacionada. No se publicó el documento de trámite porque contiene datos personales.
+Poda de pasto, abono y fumigación siguen con ilustración porque no hay foto relacionada. Al hacer clic en una foto se abre la imagen completa. En la foto de trámites se ocultaron los datos personales del documento.
 
 ## Actualizar precios
 
