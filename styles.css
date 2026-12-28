@@ -1,16 +1,17 @@
 :root {
-  --forest: #1b4332;
-  --leaf: #2d6a4f;
-  --moss: #40916c;
-  --mint: #d8f3dc;
+  --forest: #0e492b;
+  --leaf: #468721;
+  --moss: #659267;
+  --lime: #96c549;
+  --mint: #e7f3c8;
   --cream: #f6f1e7;
   --paper: #fffdf8;
   --sand: #e7dcc8;
   --ink: #1c1915;
   --muted: #5c564c;
   --terra: #c45c26;
-  --wa: #128c7e;
-  --shadow: 0 18px 40px rgba(27, 67, 50, 0.12);
+  --wa: #25d366;
+  --shadow: 0 18px 40px rgba(14, 73, 43, 0.14);
   --radius: 22px;
 }
 
@@ -27,7 +28,7 @@ body {
   font-family: "Source Sans 3", sans-serif;
   color: var(--ink);
   background:
-    radial-gradient(circle at top left, #e7f4ea 0, transparent 32%),
+    radial-gradient(circle at top left, #e7f3c8 0, transparent 32%),
     var(--cream);
   line-height: 1.5;
 }
@@ -176,6 +177,13 @@ nav a.is-active::after {
 .btn-whatsapp {
   background: var(--wa);
   color: white;
+  gap: 8px;
+}
+
+.wa-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
 }
 
 .btn.full,
@@ -700,7 +708,7 @@ textarea:focus {
 .contact-strip span {
   display: block;
   margin-bottom: 4px;
-  color: #b7e4c7;
+  color: var(--lime);
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -709,7 +717,7 @@ textarea:focus {
 .footer {
   margin-top: 0;
   padding: 48px 0 24px;
-  background: #16382a;
+  background: var(--forest);
   color: #f4efe4;
 }
 
@@ -734,7 +742,7 @@ textarea:focus {
 }
 
 .footer-col a:not(.btn):hover {
-  color: #b7e4c7;
+  color: var(--lime);
 }
 
 .footer-brand img {
@@ -766,18 +774,22 @@ textarea:focus {
   position: fixed;
   right: 18px;
   bottom: 18px;
-  min-width: 56px;
-  height: 52px;
-  padding: 0 16px;
-  border-radius: 999px;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border-radius: 50%;
   background: var(--wa);
   color: white;
   display: grid;
   place-items: center;
   text-decoration: none;
-  font-weight: 800;
   box-shadow: var(--shadow);
   animation: bob 2.4s ease-in-out infinite;
+}
+
+.float-wa .wa-icon {
+  width: 30px;
+  height: 30px;
 }
 
 .reveal {
