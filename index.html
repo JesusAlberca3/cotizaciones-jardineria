@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261227e" />
+    <link rel="stylesheet" href="styles.css?v=20261227f" />
   </head>
   <body>
     <a class="skip" href="#cotizar">Ir al formulario</a>
@@ -31,6 +31,7 @@
         </a>
         <nav>
           <a href="#servicios" data-nav="servicios">Servicios</a>
+          <a href="#galeria" data-nav="galeria">Trabajos</a>
           <a href="#precios" data-nav="precios">Precios</a>
           <a href="#cotizar" data-nav="cotizar">Cotizar</a>
         </nav>
@@ -42,30 +43,33 @@
 
     <main>
       <section class="hero" id="inicio">
-        <div class="wrap hero-grid">
-          <div class="reveal">
-            <p class="eyebrow">Jardinería Mendoza</p>
-            <h1>Pide tu cotización con tus datos y el servicio que necesitas.</h1>
-            <p class="lead">
-              Completa el formulario, revisa un estimado con la lista de precios y envíanos la solicitud por correo,
-              por WhatsApp o por ambos.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#cotizar">Llenar cotización</a>
-              <a class="btn btn-ghost" href="tel:+525623769047">Llamar ahora</a>
-            </div>
-          </div>
-          <aside class="hero-card reveal">
-            <p>Contacto directo</p>
-            <strong>+52 56 2376 9047</strong>
-            <a data-email href="mailto:jardineriaintegralmendoza@gmail.com">jardineriaintegralmendoza@gmail.com</a>
-            <ul>
-              <li>Poda de árboles, pasto y arbustos</li>
-              <li>Diseño, abono y fumigación</li>
-              <li>Limpieza, trámites y laboratorio</li>
-            </ul>
-          </aside>
+        <div class="hero-slider" id="hero-slider" aria-hidden="true">
+          <img class="hero-slide is-active" src="assets/servicios/full/topiaria.jpg" alt="" />
+          <img class="hero-slide" src="assets/servicios/full/ornamentales.jpg" alt="" />
+          <img class="hero-slide" src="assets/servicios/full/poda-arbol.jpg" alt="" />
+          <img class="hero-slide" src="assets/servicios/full/limpieza-despues.jpg" alt="" />
         </div>
+        <div class="hero-shade"></div>
+        <div class="wrap hero-copy reveal">
+          <p class="eyebrow">Jardinería Mendoza</p>
+          <h1>Poda, jardinería y trámites con atención directa.</h1>
+          <p class="lead">
+            Revisa trabajos reales, calcula un estimado y envíanos tus datos por correo, WhatsApp o ambos.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#cotizar">Pedir cotización</a>
+            <a class="btn btn-ghost" href="#galeria">Ver trabajos</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro wrap reveal">
+        <p class="eyebrow">Trabajo en sitio</p>
+        <h2>Cuidamos árboles, jardines y áreas verdes con precios claros.</h2>
+        <p>
+          Poda de árboles, arbustos y topiarias, limpieza de terrenos, diseño, laboratorio y trámites.
+          El estimado se arma con la lista vigente y el precio final depende del volumen y la dificultad.
+        </p>
       </section>
 
       <section class="section" id="servicios">
@@ -78,6 +82,17 @@
             </p>
           </div>
           <div class="cards" id="catalogo"></div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="galeria">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Trabajos</p>
+            <h2>Conoce nuestro trabajo</h2>
+            <p>Fotos de poda, jardinería, limpieza, transporte y laboratorio. Toca una imagen para verla completa.</p>
+          </div>
+          <div class="gallery" id="galeria-fotos"></div>
         </div>
       </section>
 
@@ -185,7 +200,31 @@
       </section>
     </main>
 
+    <section class="cta-band">
+      <div class="wrap cta-inner">
+        <div>
+          <p class="eyebrow">Atención directa</p>
+          <h2>Cuéntanos qué necesita tu jardín o tus árboles.</h2>
+        </div>
+        <a class="btn btn-primary" href="#cotizar">Pedir cotización</a>
+      </div>
+    </section>
+
     <footer class="footer">
+      <div class="wrap contact-strip">
+        <a href="mailto:jardineriaintegralmendoza@gmail.com" data-email>
+          <span>Correo</span>
+          jardineriaintegralmendoza@gmail.com
+        </a>
+        <a href="tel:+525623769047">
+          <span>Teléfono</span>
+          +52 56 2376 9047
+        </a>
+        <a id="footer-whatsapp" href="https://wa.me/525623769047" target="_blank" rel="noopener">
+          <span>WhatsApp</span>
+          Escribir ahora
+        </a>
+      </div>
       <div class="wrap footer-grid">
         <section class="footer-col footer-brand">
           <img src="assets/favicon.svg" alt="" width="48" height="48" />
@@ -203,7 +242,7 @@
           <h3>Contacto</h3>
           <a href="tel:+525623769047">+52 56 2376 9047</a>
           <a data-email href="mailto:jardineriaintegralmendoza@gmail.com">jardineriaintegralmendoza@gmail.com</a>
-          <a id="footer-whatsapp" href="https://wa.me/525623769047" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a href="https://wa.me/525623769047" target="_blank" rel="noopener">Escribir por WhatsApp</a>
           <a class="btn btn-primary footer-btn" href="#cotizar">Pedir cotización</a>
         </section>
       </div>
@@ -213,7 +252,7 @@
     </footer>
 
     <a class="float-wa" id="float-whatsapp" href="https://wa.me/525623769047" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">
-      WA
+      WhatsApp
     </a>
 
     <div class="lightbox" id="lightbox" hidden>
@@ -223,6 +262,6 @@
       <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Foto siguiente">›</button>
     </div>
 
-    <script src="app.js?v=20261227e"></script>
+    <script src="app.js?v=20261227f"></script>
   </body>
 </html>

@@ -26,7 +26,7 @@ function telefonoWhatsApp(datos) {
 }
 
 async function cargarDatos() {
-  const respuesta = await fetch("data/precios.json?v=20261227e");
+  const respuesta = await fetch("data/precios.json?v=20261227f");
   if (!respuesta.ok) {
     throw new Error("No se pudo cargar la lista de precios.");
   }
@@ -137,13 +137,16 @@ function fotosCompletasDeTarjeta(tarjeta) {
 }
 
 function abrirLightbox(tarjeta) {
-  const lightbox = $("#lightbox");
   const fotos = fotosCompletasDeTarjeta(tarjeta);
   const actual = tarjeta.querySelector(".photo-slot").dataset.full;
+  abrirLightboxFotos(fotos, Math.max(0, fotos.indexOf(actual)));
+}
+
+function abrirLightboxFotos(fotos, indice) {
   estado.lightboxFotos = fotos;
-  estado.lightboxIndice = Math.max(0, fotos.indexOf(actual));
+  estado.lightboxIndice = indice;
   mostrarFotoLightbox();
-  lightbox.hidden = false;
+  $("#lightbox").hidden = false;
   document.body.classList.add("lightbox-open");
 }
 
@@ -546,6 +549,50 @@ async function enviar(evento) {
   }
 }
 
+function pintarGaleria() {
+  const fotos = [
+    ["assets/servicios/topiaria.jpg", "assets/servicios/full/topiaria.jpg", "Poda topiaria"],
+    ["assets/servicios/diseno.jpg", "assets/servicios/full/diseno.jpg", "Diseño de jardín"],
+    ["assets/servicios/limpieza-antes.jpg", "assets/servicios/full/limpieza-antes.jpg", "Limpieza de terreno, antes"],
+    ["assets/servicios/limpieza-despues.jpg", "assets/servicios/full/limpieza-despues.jpg", "Limpieza de terreno, después"],
+    ["assets/servicios/poda-arbol.jpg", "assets/servicios/full/poda-arbol.jpg", "Poda de árbol"],
+    ["assets/servicios/poda-arbustos.jpg", "assets/servicios/full/poda-arbustos.jpg", "Poda de arbustos"],
+    ["assets/servicios/ornamentales.jpg", "assets/servicios/full/ornamentales.jpg", "Poda de ornamentales"],
+    ["assets/servicios/transporte.jpg", "assets/servicios/full/transporte.jpg", "Transporte de residuos"],
+    ["assets/servicios/laboratorio.jpg", "assets/servicios/full/laboratorio.jpg", "Análisis de laboratorio"],
+  ];
+  const galeria = $("#galeria-fotos");
+  galeria.innerHTML = fotos
+    .map(
+      ([mini, completa, nombre], indice) => `
+        <button class="gallery-item reveal" type="button" data-galeria="${indice}" aria-label="Ver foto completa: ${nombre}">
+          <img src="${mini}" alt="${nombre}" />
+        </button>
+      `
+    )
+    .join("");
+
+  galeria.querySelectorAll("[data-galeria]").forEach((boton) => {
+    boton.addEventListener("click", () => {
+      abrirLightboxFotos(
+        fotos.map((foto) => foto[1]),
+        Number(boton.dataset.galeria)
+      );
+    });
+  });
+}
+
+function activarHero() {
+  const slides = $$(".hero-slide");
+  if (slides.length < 2 || movimientoReducido) return;
+  let actual = 0;
+  setInterval(() => {
+    slides[actual].classList.remove("is-active");
+    actual = (actual + 1) % slides.length;
+    slides[actual].classList.add("is-active");
+  }, 5000);
+}
+
 function activarRevelado() {
   const observer = new IntersectionObserver(
     (entradas) => {
@@ -563,7 +610,7 @@ function activarRevelado() {
 }
 
 function activarNavegacion() {
-  const secciones = ["cotizar", "servicios", "precios"]
+  const secciones = ["servicios", "galeria", "precios", "cotizar"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -609,6 +656,7 @@ async function iniciar() {
     await cargarDatos();
     pintarContacto();
     pintarCatalogo();
+    pintarGaleria();
     pintarPrecios();
     pintarSelector();
     actualizarDetalles();
@@ -618,6 +666,7 @@ async function iniciar() {
     activarScroll();
     activarBotones();
     activarLightbox();
+    activarHero();
     $("#form-cotizacion").addEventListener("submit", enviar);
   } catch (error) {
     mostrarError(error.message);
