@@ -38,11 +38,9 @@ Así la página puede vivir en GitHub Pages, que es hosting estático y gratuito
 
 ## Cambiar fotos de los servicios
 
-Las tarjetas usan archivos en `assets/servicios/`. Sustituye cada SVG por una foto real, por ejemplo:
+Las tarjetas usan fotos en `assets/servicios/`. Si un servicio tiene varias fotos, agrégalas en `galeria` dentro de `data/precios.json`.
 
-- `assets/servicios/poda-arbol.jpg`
-
-Luego actualiza la ruta `imagen` de ese servicio en `data/precios.json`.
+Poda de pasto, abono, fumigación y trámites siguen con ilustración porque no hay foto relacionada. No se publicó el documento de trámite porque contiene datos personales.
 
 ## Actualizar precios
 

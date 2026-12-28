@@ -24,7 +24,7 @@ function telefonoWhatsApp(datos) {
 }
 
 async function cargarDatos() {
-  const respuesta = await fetch("data/precios.json");
+  const respuesta = await fetch("data/precios.json?v=20261227d");
   if (!respuesta.ok) {
     throw new Error("No se pudo cargar la lista de precios.");
   }
@@ -47,22 +47,44 @@ function pintarContacto() {
   if (anio) anio.textContent = String(new Date().getFullYear());
 }
 
-function pintarCatalogo() {
-  const catalogo = $("#catalogo");
-  catalogo.innerHTML = estado.datos.categorias
-    .map(
-      (servicio, indice) => `
+function fotosDe(servicio) {
+  return servicio.galeria?.length ? servicio.galeria : [servicio.imagen];
+}
+
+function tarjetaHtml(servicio, indice) {
+  const fotos = fotosDe(servicio);
+  const destino = servicio.cotizar || servicio.id;
+  return `
         <article class="card reveal" style="transition-delay: ${indice * 60}ms">
-          <img class="photo-slot" src="${servicio.imagen}" alt="Foto de ${servicio.nombre}" />
+          <div class="card-media">
+            <img class="photo-slot" src="${fotos[0]}" alt="Foto de ${servicio.nombre}" />
+            ${
+              fotos.length > 1
+                ? `<div class="card-thumbs">${fotos
+                    .map(
+                      (foto, fotoIndice) => `
+                        <button type="button" class="thumb${fotoIndice === 0 ? " is-active" : ""}" data-foto="${foto}" aria-label="Ver foto ${fotoIndice + 1} de ${servicio.nombre}">
+                          <img src="${foto}" alt="" />
+                        </button>
+                      `
+                    )
+                    .join("")}</div>`
+                : ""
+            }
+          </div>
           <div class="card-body">
             <h3>${servicio.nombre}</h3>
             <p>${servicio.resumen}</p>
-            <a href="#cotizar" data-servicio="${servicio.id}">Cotizar este servicio</a>
+            <a href="#cotizar" data-servicio="${destino}" data-transporte="${servicio.id === "transporte" ? "1" : ""}">Cotizar este servicio</a>
           </div>
         </article>
-      `
-    )
-    .join("");
+      `;
+}
+
+function pintarCatalogo() {
+  const catalogo = $("#catalogo");
+  const tarjetas = [...estado.datos.categorias, ...(estado.datos.vitrina || [])];
+  catalogo.innerHTML = tarjetas.map((servicio, indice) => tarjetaHtml(servicio, indice)).join("");
 
   catalogo.querySelectorAll("[data-servicio]").forEach((enlace) => {
     enlace.addEventListener("click", () => {
@@ -70,8 +92,21 @@ function pintarCatalogo() {
       if (check) {
         check.checked = true;
         actualizarDetalles();
+        if (enlace.dataset.transporte === "1") {
+          const transporte = document.querySelector('[name="poda-arbol.transporte"]');
+          if (transporte) transporte.checked = true;
+        }
         calcular();
       }
+    });
+  });
+
+  catalogo.querySelectorAll(".thumb").forEach((boton) => {
+    boton.addEventListener("click", () => {
+      const media = boton.closest(".card-media");
+      const principal = media.querySelector(".photo-slot");
+      principal.src = boton.dataset.foto;
+      media.querySelectorAll(".thumb").forEach((item) => item.classList.toggle("is-active", item === boton));
     });
   });
 }
